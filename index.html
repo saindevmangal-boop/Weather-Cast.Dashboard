@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather-Cast | Modern Weather App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🌤️</span>
+                    <h1>Weather-Cast</h1>
+                </div>
+                <p class="tagline">Real-time weather integration</p>
+            </div>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="search-box">
+                <input 
+                    type="text" 
+                    id="cityInput" 
+                    placeholder="Search city..." 
+                    class="search-input"
+                    autocomplete="off"
+                />
+                <button id="searchBtn" class="search-button">
+                    <span>Search</span>
+                </button>
+            </div>
+            <div id="errorMessage" class="error-alert"></div>
+        </section>
+
+        <!-- Main Weather Display -->
+        <main class="weather-section">
+            <div id="loadingState" class="loading-state">
+                <div class="spinner"></div>
+                <p>Fetching weather data...</p>
+            </div>
+
+            <div id="weatherContent" class="weather-content hidden">
+                <!-- Current Weather -->
+                <div class="current-weather">
+                    <div class="weather-icon-box">
+                        <img id="weatherIcon" src="" alt="Weather" class="weather-icon" />
+                    </div>
+                    
+                    <div class="temperature-box">
+                        <div id="temperature" class="temperature">--°</div>
+                        <div id="condition" class="condition">--</div>
+                    </div>
+                </div>
+
+                <!-- Location -->
+                <div class="location-info">
+                    <h2 id="cityName">--</h2>
+                </div>
+
+                <!-- Weather Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">💧</div>
+                        <div class="stat-label">Humidity</div>
+                        <div id="humidity" class="stat-value">--%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🌡️</div>
+                        <div class="stat-label">Feels Like</div>
+                        <div id="feelsLike" class="stat-value">--°</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💨</div>
+                        <div class="stat-label">Wind Speed</div>
+                        <div id="windSpeed" class="stat-value">-- km/h</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">👁️</div>
+                        <div class="stat-label">Visibility</div>
+                        <div id="visibility" class="stat-value">-- km</div>
+                    </div>
+                </div>
+
+                <!-- Additional Info -->
+                <div class="info-panel">
+                    <div class="info-row">
+                        <span class="info-label">UV Index</span>
+                        <span id="uvIndex" class="info-value">--</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Pressure</span>
+                        <span id="pressure" class="info-value">-- mb</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by <span class="highlight">WeatherAPI.com</span></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
